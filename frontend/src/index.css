@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #05070d;
+  --bg-midnight: #090d18;
+  --bg-card: rgba(13, 19, 36, 0.72);
+  --border-hairline: rgba(148, 163, 184, 0.12);
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #22d3ee;
+  --accent-indigo: #6366f1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-obsidian);
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Ambient obsidian grid + radial aurora lighting */
+.bg-aurora-grid {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(139, 92, 246, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(34, 211, 238, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% 40%, rgba(99, 102, 241, 0.09), transparent 65%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(16, 23, 42, 0.84) 0%, rgba(10, 15, 29, 0.78) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-card-hover {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.38);
+  box-shadow: 0 18px 42px -20px rgba(139, 92, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 38%, #67e8f9 75%, #f0abfc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Native accessible modal scroll containment per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: inherit;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 760px);
+  max-height: 90vh;
+}
+
+dialog::backdrop {
+  background: rgba(3, 6, 14, 0.76);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  animation: dialogReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Form validation only after user interaction */
+.cc-input:user-invalid {
+  border-color: rgba(244, 63, 94, 0.75) !important;
+  background-color: rgba(244, 63, 94, 0.06);
+}
+
+.cc-input:user-valid {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.cc-input:user-invalid + .cc-error-msg {
+  display: flex;
+}
+
+/* Subtle shimmer skeleton */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: rgba(30, 41, 59, 0.55);
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.11), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer::after,
+  dialog[open] {
+    animation: none !important;
+  }
+  .glass-card-hover {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .glass-card-hover:hover {
+    transform: none;
+  }
+}

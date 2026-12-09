@@ -1,0 +1,1 @@
+"""CareerConnect AI FastAPI Backend."""
